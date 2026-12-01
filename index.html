@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#241634">
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+    <title>Calendario de Adviento</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ESTRUCTURA: bienvenida, calendario y modal con las 24 sorpresas. -->
+
+    <div class="stars" id="stars"></div>
+
+    <!-- Pantalla de bienvenida -->
+    <main class="welcome-screen" id="welcomeScreen">
+
+        <div class="welcome-content">
+
+            <span class="sparkle">✧ ✦ ✧</span>
+
+            <p class="subtitle">UNA NAVIDAD ESPECIAL</p>
+
+            <h1>MI CONEJA</h1>
+
+            <div class="heart">♡</div>
+
+            <p class="description">
+                He preparado algo muy especial para ti.
+                24 días, 24 sorpresas y muchísimos
+                motivos para sonreír.
+            </p>
+
+            <button id="startButton" class="start-button">
+                DESCUBRIR MI REGALO ✧
+            </button>
+
+            <p class="footer-message">
+                Hecho con mucho amor para ti mi vida 💜
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Pantalla del calendario -->
+    <main class="calendar-screen hidden" id="calendarScreen">
+
+        <header class="calendar-header">
+
+            <p class="subtitle">DICIEMBRE 2026</p>
+
+            <h1>Para ti mi vida</h1>
+
+            <p class="description">
+                El calendario de adviento que he preparado especialmente para ti.
+            </p>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <p class="progress-text" id="progressText">
+                0 de 24 sorpresas descubiertas
+            </p>
+
+        </header>
+
+        <section class="calendar-grid" id="calendarGrid">
+            <!-- Las puertas se generan con JavaScript -->
+        </section>
+
+        <!-- Botón para regresar a la portada -->
+<div class="calendar-home">
+    <button id="backToWelcome" class="back-home-button">
+        ♡ VOLVER AL INICIO
+    </button>
+</div>
+
+<footer class="calendar-footer">
+    Hecho con mucho amor para ti mi vida 💜
+</footer>
+
+    </main>
+
+<!-- Ventana de cada sorpresa -->
+<div class="modal-overlay hidden" id="surpriseModal">
+
+    <div class="surprise-modal">
+
+        <button class="close-modal" id="closeModal">
+            ×
+        </button>
+        
+
+        <span class="modal-decoration">✧ ♡ ✧</span>
+
+        <p class="modal-day" id="modalDay">
+            DÍA 1
+        </p>
+
+        <h2 id="modalTitle">
+            Una sorpresa para ti
+        </h2>
+
+        <div class="modal-icon" id="modalIcon">💜</div>
+
+        <p class="modal-description" id="modalDescription">
+            Aquí encontrarás una sorpresa especial.
+        </p>
+
+        <div id="modalExtra"></div>
+
+        <!-- DÍA 1: CARTA ROMÁNTICA -->
+<div id="letterContainer" class="letter-container hidden">
+    <div class="letter-paper">
+        <span class="letter-heart"></span>
+
+        <p class="letter-greeting">Para mi niña bonita...</p>
+
+        <p id="letterText" class="letter-text"></p>
+
+        <p class="letter-signature">
+            Con todo mi amor,<br>
+            el hombre que mas te ama 💜
+        </p>
+    </div>
+</div>
+
+        <!-- DÍA 2: RECUERDO FOTOGRÁFICO -->
+<div id="photoContainer" class="photo-container hidden">
+
+    <button id="revealPhotoButton" class="reveal-photo-button">
+        REVELAR RECUERDO ♡
+    </button>
+
+    <div id="photoFrame" class="photo-frame hidden">
+        <img
+            src="assets/fotos/recuerdo-dia-2.jpeg"
+            alt="Un recuerdo especial de nosotros"
+        >
+        <p class="photo-caption">
+            Un recuerdo hermoso para continuar nuestros retos juntos. 💜
+        </p>
+    </div>
+
+</div>
+
+        <!-- DÍA 3: CANCIÓN ESPECIAL -->
+<div id="musicContainer" class="music-container hidden">
+
+    <div class="music-card">
+        <div class="music-heart">♡</div>
+
+
+        <h3>ADMV</h3>
+        <p class="music-artist">Maluma</p>
+
+        <p class="music-message">
+            Esta cancion me hace pensar
+            inmediatamente en ti. 💜
+        </p>
+
+        <div class="youtube-player">
+    <iframe
+        src="https://www.youtube.com/embed/lNBSdFw0t_w"
+        title="ADMV - Maluma"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+    </iframe>
+</div>
+    </div>
+
+</div>
+
+        <!-- DÍA 4: CUPÓN ROMÁNTICO -->
+<div id="couponContainer" class="coupon-container hidden">
+
+    <div class="coupon-card">
+        <div class="coupon-decoration">✧ ♡ ✧</div>
+
+
+        <h3>Vale por una cita romántica</h3>
+
+        <p class="coupon-description">
+            Una cita organizada por mí.
+            Tú solo tendrás que disfrutar, dejarte consentir y ponerte bien mamasita.
+        </p>
+
+        <div class="coupon-seal">♡</div>
+
+        <button id="claimCouponButton" class="coupon-button">
+            RECLAMAR MI CUPÓN 
+        </button>
+
+        <p id="couponMessage" class="coupon-message hidden">
+            ¡Cupón reclamado! Ahora solo falta que elijamos
+            nuestro día especial. Te amo. 💜
+        </p>
+    </div>
+
+</div>
+
+
+
+<!-- Juego de preguntas del día 5 -->
+<div id="quizContainer" class="quiz-container hidden">
+
+    <div class="quiz-card">
+        <p class="quiz-label">Un reto de amor</p>
+
+
+        <p id="quizProgress">Pregunta 1 de 5</p>
+
+        <h4 id="quizQuestion">Pregunta aquí</h4>
+
+        <div id="quizAnswers" class="quiz-answers"></div>
+
+        <p id="quizFeedback" class="quiz-feedback"></p>
+
+        <button id="nextQuestionButton" class="quiz-button hidden">
+            SIGUIENTE PREGUNTA ♡
+        </button>
+
+        <div id="quizResult" class="quiz-result hidden">
+            <h3>¡Terminaste! 💜</h3>
+            <p id="quizScore"></p>
+            <p>Lo más bonito no es cuánto sabemos el uno del otro, sino todo lo que seguimos descubriendo juntos. ♡</p>
+            <button id="restartQuizButton" class="quiz-button">
+                VOLVER A JUGAR
+            </button>
+        </div>
+    </div>
+
+</div>
+<!-- Juego de memoria del día 6 -->
+<div id="memoryContainer" class="memory-container hidden">
+
+    <div class="memory-card-game">
+
+        <p class="memory-label">UN RETO PARA MI CONEJA 💜</p>
+
+        <h3>Encuentra nuestras parejas</h3>
+
+        <p class="memory-instruction">
+            Voltea las tarjetas y encuentra las parejas iguales. 
+        </p>
+
+        <div class="memory-info">
+            <span>Movimientos: <strong id="memoryMoves">0</strong></span>
+            <span>Parejas: <strong id="memoryPairs">0</strong>/6</span>
+        </div>
+
+        <div id="memoryBoard" class="memory-board"></div>
+
+        <div id="memoryResult" class="memory-result hidden">
+            <h3>¡Lo lograste, mi coneja! 💜</h3>
+            <p>Encontraste todas nuestras parejas.</p>
+            <p id="memoryFinalMoves"></p>
+            <p>Así como estas tarjetas, siempre quiero que encontremos motivos para estar juntos. </p>
+            <button id="restartMemoryButton" class="memory-button">
+                VOLVER A JUGAR
+            </button>
+        </div>
+
+    </div>
+
+</div>
+<!-- 7 razones por las que te amo - Día 7 -->
+<div id="reasonsContainer" class="reasons-container hidden">
+
+    <div class="reasons-card">
+
+        <p class="reasons-label">UN DETALLE DE MI CORAZÓN 💜</p>
+
+        <h3>7 razones por las que te amo</h3>
+
+        <p class="reasons-instruction">
+            Hay muchas razones para amarte.
+            Hoy quiero regalarte siete. Pulsa cada corazón para descubrirlas. 
+        </p>
+
+        <div id="reasonsGrid" class="reasons-grid"></div>
+
+        <p id="reasonsProgress" class="reasons-progress">
+            Has descubierto 0 de 7 razones 💜
+        </p>
+
+        <div id="reasonsFinal" class="reasons-final hidden">
+            <h3>Y podría darte mil razones más... 💕</h3>
+            <p>
+                Porque amarte es una de las cosas más bonitas
+                que me ha pasado en la vida.
+            </p>
+            <span>Te amo, mi coneja. 🐰💜</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JUEGO DEL DIA 8 -->
+<div id="loveQuizContainer" class="love-quiz-container hidden">
+
+    <div class="love-quiz-card">
+
+        <p class="love-quiz-label">UN JUEGUITO PARA MI CONEJA 💜</p>
+
+        <h3>¿Cuánto sabes del amor?</h3>
+
+        <p id="loveQuizProgress">Pregunta 1 de 5</p>
+
+        <div class="love-quiz-progress">
+            <div id="loveQuizProgressBar"></div>
+        </div>
+
+        <h4 id="loveQuizQuestion">
+            ¿Qué es lo más bonito de estar enamorado?
+        </h4>
+
+        <div id="loveQuizOptions" class="love-quiz-options"></div>
+
+        <p id="loveQuizFeedback" class="love-quiz-feedback"></p>
+
+        <button id="loveQuizNext" class="love-quiz-next hidden">
+            SIGUIENTE ♡
+        </button>
+
+        <div id="loveQuizFinal" class="love-quiz-final hidden"></div>
+
+    </div>
+
+</div>
+
+<!-- JARDIN DEL DIA 9 -->
+<div id="gardenContainer" class="garden-container hidden">
+
+    <div class="garden-card">
+
+        <p class="garden-label">UN PEDACITO DE MI CORAZÓN 🌻</p>
+
+        <h3>El jardín de mi amor</h3>
+
+        <p class="garden-instruction">
+            Mi coneja, toca cada girasol y descubre lo que guardo en mi corazón para ti. 💜
+        </p>
+
+        <div id="gardenFlowers" class="garden-flowers"></div>
+
+        <p id="gardenProgress" class="garden-progress">
+            Has descubierto 0 de 6 girasoles 🌻
+        </p>
+
+        <div id="gardenFinal" class="garden-final hidden">
+            <div class="garden-final-icon">💐</div>
+            <h3>¡Nuestro jardín floreció!</h3>
+            <p>
+                Así como estos girasoles, mi amor por ti crece cada día.
+                Gracias por llenar mi vida de colores, alegría y amor.
+                Te amo, mi coneja. 💜
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DIA 10: UNA CITA CONTIGO -->
+<div id="dateContainer" class="date-container hidden">
+
+    <div class="date-card">
+
+        <p class="date-label">UNA AVENTURA PARA LOS DOS 💜</p>
+
+        <h3>Una cita contigo</h3>
+
+        <p id="dateInstruction" class="date-instruction">
+            Mi coneja, vamos a imaginar nuestra cita perfecta. ♡
+        </p>
+
+        <div id="dateChoices" class="date-choices"></div>
+
+        <div id="dateProgress" class="date-progress">
+            DECISIÓN 1 DE 3
+        </div>
+
+        <div id="dateFinal" class="date-final hidden"></div>
+
+    </div>
+
+</div>
+
+<!-- DIA 11: ADIVINA LO QUE PIENSO DE TI -->
+<div id="guessContainer" class="guess-container hidden">
+
+    <div class="guess-card">
+
+        <p class="guess-label">¿CUÁNTO ME CONOCES? 💜</p>
+
+        <h3>Adivina lo que pienso de ti</h3>
+
+        <p id="guessInstruction" class="guess-instruction">
+            Mi coneja, quiero ver si puedes adivinar mis respuestas. ♡
+        </p>
+
+        <div id="guessProgress" class="guess-progress">
+            PREGUNTA 1 DE 5
+        </div>
+
+        <div id="guessOptions" class="guess-options"></div>
+
+        <p id="guessFeedback" class="guess-feedback"></p>
+
+        <div id="guessFinal" class="guess-final hidden"></div>
+
+    </div>
+
+</div>
+
+<!-- DIA 12: NUESTRO PEQUEÑO UNIVERSO -->
+<div id="universeContainer" class="universe-container hidden">
+
+    <div class="universe-card">
+
+        <p class="universe-label">MI LUGAR FAVORITO ES CONTIGO ✨</p>
+
+        <h3>Nuestro pequeño universo</h3>
+
+        <p class="universe-instruction">
+            Mi coneja, toca cada estrellita y descubre
+            un pedacito de lo que siento por ti. 💜
+        </p>
+
+        <div id="universeStars" class="universe-stars"></div>
+
+        <p id="universeProgress" class="universe-progress">
+            Has descubierto 0 de 8 estrellas ✨
+        </p>
+
+        <div id="universeFinal" class="universe-final hidden">
+            <span>🌌💜</span>
+            <h3>Mi universo eres tú</h3>
+            <p>
+                Entre tantos millones de estrellas,
+                mi destino favorito siempre será coincidir contigo.
+                Te amo, mi coneja. ♡
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DIA 13: LA MAQUINA DEL TIEMPO -->
+<div id="timeContainer" class="time-container hidden">
+
+    <div class="time-card">
+
+        <p class="time-label">TRES MOMENTOS, UNA HISTORIA 💜</p>
+
+        <h3>Nuestra máquina del tiempo</h3>
+
+        <p class="time-instruction">
+            Mi coneja, quiero llevarte a través del tiempo
+            para recordar lo bonito de nuestra historia. ♡
+        </p>
+
+        <div id="timeChoices" class="time-choices"></div>
+
+        <div id="timeMessage" class="time-message hidden"></div>
+
+        <div id="timeFinal" class="time-final hidden">
+            <span>⏳💜</span>
+            <h3>Mi tiempo favorito es contigo</h3>
+            <p>
+                No importa cuánto tiempo pase,
+                quiero seguir creando recuerdos a tu lado.
+                Nuestro mejor capítulo todavía está por escribirse. ♡
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DIA 14: EL COFRE DE LOS TESOROS -->
+<div id="treasureContainer" class="treasure-container hidden">
+
+    <div class="treasure-card">
+
+        <p class="treasure-label">UN TESORO LLENO DE AMOR 💜</p>
+
+        <h3>El cofre de los tesoros</h3>
+
+        <p class="treasure-instruction">
+            Mi coneja, aquí guardé seis pequeños tesoros.
+            Abre cada uno y descubre lo que tengo para ti. ♡
+        </p>
+
+        <div id="treasureItems" class="treasure-items"></div>
+
+        <p id="treasureProgress" class="treasure-progress">
+            Has descubierto 0 de 6 tesoros 💎
+        </p>
+
+        <div id="treasureFinal" class="treasure-final hidden">
+            <span>💜👑</span>
+            <h3>¡Tú eres mi mayor tesoro!</h3>
+            <p>
+                De todos los regalos que podría recibir,
+                ninguno se compara con tenerte en mi vida.
+                Gracias por ser tú, mi niña bonita. ♡
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DIA 15: CUIDA NUESTRA VAQUITA -->
+<div id="cowContainer" class="cow-container hidden">
+
+    <div class="cow-card">
+
+        <p class="cow-label">NUESTRA PEQUEÑA MASCOTA 🐮💜</p>
+
+        <h3>Cuida nuestra vaquita</h3>
+
+        <p class="cow-description">
+            Mi vida, te presento a nuestra pequeña vaquita.
+            ¡Cuídala mucho, aliméntala y dale todo tu amor! 
+        </p>
+
+        <div class="cow-scene">
+
+            <div class="cow-cloud cloud-one">☁️</div>
+            <div class="cow-cloud cloud-two">☁️</div>
+
+            <div id="cowCharacter" class="cow-character">
+                🐮
+            </div>
+
+            <div class="cow-ground">🌻 🌱 🌿 🌱 🌻</div>
+
+        </div>
+
+        <h4 id="cowName">AppleJack 💜</h4>
+
+        <p id="cowMessage" class="cow-message">
+            ¡Holaaa! Estoy feliz de conocerte. ♡
+        </p>
+
+        <div class="cow-stats">
+
+            <div class="cow-stat">
+                <span>🌿 Hambre</span>
+                <div class="cow-progress">
+                    <div id="cowHungerBar" class="cow-progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="cow-stat">
+                <span>💗 Felicidad</span>
+                <div class="cow-progress">
+                    <div id="cowHappinessBar" class="cow-progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="cow-stat">
+                <span>⚡ Energía</span>
+                <div class="cow-progress">
+                    <div id="cowEnergyBar" class="cow-progress-fill"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="cow-actions">
+            <button onclick="feedCow()">🥬 Alimentar</button>
+            <button onclick="petCow()">💗 Acariciar</button>
+            <button onclick="playCow()">🎾 Jugar</button>
+            <button onclick="sleepCow()">💤 Dormir</button>
+        </div>
+
+        <p class="cow-footer">
+            Una mascotica, dos personas que la quieren. 
+        </p>
+
+    </div>
+
+</div>
+
+<!-- DIA 16: SOPA DE LETRAS 💜 -->
+<div id="wordSearchContainer" class="word-search-container hidden">
+
+    <div class="word-search-card">
+
+        <p class="word-search-label">UN JUEGO PARA MI CONEJA 💜</p>
+
+        <h3>Encuentra nuestro amor</h3>
+
+        <p class="word-search-description">
+            Hay 10 palabras escondidas en esta sopa de letras.
+            ¡Encuéntralas todas para descubrir tu sorpresa! ♡
+        </p>
+
+        <div class="word-search-progress">
+            <span id="wordSearchCounter">0 de 10 palabras encontradas</span>
+        </div>
+
+        <div id="wordSearchGrid" class="word-search-grid"></div>
+
+        <p id="wordSearchMessage" class="word-search-message">
+            ¡Busca las palabras y selecciónalas! 💕
+        </p>
+
+        <div class="word-search-list">
+            <h4>Palabras por encontrar 💌</h4>
+            <div id="wordSearchWords"></div>
+        </div>
+
+        <div id="wordSearchFinal" class="word-search-final hidden">
+            <span>💜💌🥰</span>
+            <h3>¡Encontraste todas!</h3>
+            <p>
+                Encontraste todas las palabras, pero hay una que nunca
+                tendrás que buscar: mi amor por ti.
+                Te amo, mi coneja. ♡
+            </p>
+        </div>
+
+        <button id="wordSearchRestart" class="word-search-restart">
+            🔄 Jugar otra vez
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     DIA 17: LA QUIMICA DE NUESTRO AMOR
+====================================== -->
+
+<div id="chemistryContainer" class="chemistry-container hidden">
+
+    <div class="chemistry-card">
+
+        <p class="chemistry-label">UN EXPERIMENTO MUY ESPECIAL 💜</p>
+
+        <h3>La química de nuestro amor 🧪</h3>
+
+        <p class="chemistry-description">
+            Bienvenida a nuestro pequeño laboratorio.
+            Hoy vamos a recordar una fórmula que tiene
+            un significado muy especial para nosotros.
+        </p>
+
+        <div class="chemistry-intro">
+            <span>⚗️</span>
+            <p>
+                Tres elementos, tres historias y una fórmula
+                que nació desde el comienzo de nuestro amor.
+            </p>
+        </div>
+
+        <button id="chemistryStart" class="chemistry-start">
+            COMENZAR EXPERIMENTO 💜
+        </button>
+
+        <div id="chemistryElements" class="chemistry-elements hidden">
+
+            <p class="chemistry-instruction">
+                Descubre cada elemento tocando sus tarjetas.
+            </p>
+
+            <div class="chemistry-periodic-grid">
+
+                <button class="chemistry-element" data-element="Te">
+                    <span>52</span>
+                    <strong>Te</strong>
+                    <small>Teluro</small>
+                </button>
+
+                <button class="chemistry-element" data-element="Am">
+                    <span>95</span>
+                    <strong>Am</strong>
+                    <small>Americio</small>
+                </button>
+
+                <button class="chemistry-element" data-element="O">
+                    <span>8</span>
+                    <strong>O</strong>
+                    <small>Oxígeno</small>
+                </button>
+
+            </div>
+
+            <div id="chemistryInfo" class="chemistry-info hidden">
+                <h4 id="chemistryElementName"></h4>
+                <div id="chemistryElementDetails"></div>
+            </div>
+
+            <button id="chemistryMix" class="chemistry-mix hidden">
+                ⚗️ MEZCLAR ELEMENTOS
+            </button>
+
+        </div>
+
+        <div id="chemistryResult" class="chemistry-result hidden">
+            <h3>¡Nuestra fórmula! 💜</h3>
+            <p class="chemistry-formula">Te + Am + O</p>
+            <h2>TE AMO</h2>
+            <p>
+                Hay fórmulas que se aprenden en química,
+                pero esta es la única que quiero repetir
+                toda mi vida.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     DIA 18: RASCA Y DESCUBRE MI AMOR
+====================================== -->
+
+<div id="scratchContainer" class="scratch-container hidden">
+
+    <div class="scratch-card">
+
+        <p class="scratch-label">UNA SORPRESA PARA MI CONEJA 💜</p>
+
+        <h3>Rasca y descubre mi amor 🎟️</h3>
+
+        <p class="scratch-description">
+            Hoy tienes seis pequeños secretos.
+            Rasca cada tarjeta y descubre lo que tengo
+            guardado especialmente para ti.
+        </p>
+
+        <div class="scratch-counter">
+            <span id="scratchCounter">0</span> de 6 sorpresas descubiertas 💜
+        </div>
+
+        <div id="scratchGrid" class="scratch-grid">
+
+            <!-- Las seis tarjetas se crearán con JavaScript -->
+
+        </div>
+
+        <div id="scratchFinal" class="scratch-final hidden">
+            <h3>¡Descubriste todos mis secretos! 💜</h3>
+
+            <p>
+                Puedes raspar mil tarjetas, pero nunca
+                encontrarás una que alcance a explicar
+                cuánto te amo.
+            </p>
+
+            <span>TE AMO, MI CONEJA 🐰💜</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     DIA 19: LA MISION DE NUESTRO AMOR
+====================================== -->
+
+<div id="missionContainer" class="mission-container hidden">
+
+    <div class="mission-card">
+
+        <p class="mission-label">UNA AVENTURA PARA DOS 💜</p>
+
+        <h3>La misión de nuestro amor 🔐</h3>
+
+        <p class="mission-description">
+            Mi coneja, hoy tienes una misión muy especial.
+            Deberás superar cuatro pruebas para encontrar
+            el tesoro que tengo guardado para ti.
+        </p>
+
+        <div class="mission-intro">
+
+            <span>🗝️</span>
+
+            <p>
+                Cada respuesta te acercará un poquito más
+                al secreto que quiero revelarte.
+            </p>
+
+        </div>
+
+        <div class="mission-progress">
+
+            <span id="missionProgress">0 de 4 pruebas completadas</span>
+
+            <div class="mission-progress-bar">
+                <div id="missionProgressFill"></div>
+            </div>
+
+        </div>
+
+        <div id="missionChallenges" class="mission-challenges">
+
+            <!-- Las pruebas aparecerán con JavaScript -->
+
+        </div>
+
+        <div id="missionTreasure" class="mission-treasure hidden">
+
+            <div class="treasure-chest" id="treasureChest">
+                🎁
+            </div>
+
+            <h3>¡Encontraste el tesoro! 💜</h3>
+
+            <p>
+                Después de tantas pistas, hay algo que nunca
+                tendrás que descubrir: que mi lugar favorito
+                siempre será a tu lado.
+            </p>
+
+            <div class="mission-love-letter">
+                <span>💌</span>
+                <p>
+                    Mi coneja, gracias por ser parte de mi historia.
+                    Si tuviera que comenzar de nuevo, volvería
+                    a buscarte a ti.
+                </p>
+                <strong>Con todo mi amor, tu persona favorita 💜</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     DIA 20: NUESTRA HISTORIA
+====================================== -->
+
+<div id="storyContainer" class="story-container hidden">
+
+    <div class="story-card">
+
+        <p class="story-label">UN CUENTO ESCRITO POR NOSOTROS 💜</p>
+
+        <h3>Nuestra historia, nuestras decisiones 📖</h3>
+
+        <p class="story-description">
+            Mi coneja, hoy tú serás la protagonista.
+            Tendrás que tomar algunas decisiones y juntas
+            construiremos una pequeña historia de amor.
+        </p>
+
+        <div class="story-book">
+
+            <div class="story-book-icon">📖</div>
+
+            <h4 id="storyChapterTitle">Capítulo 1: Una nueva aventura</h4>
+
+            <p id="storyChapterText">
+                Todo comenzó con dos personas que no sabían
+                cuántas aventuras les esperaban juntas...
+            </p>
+
+            <div id="storyOptions" class="story-options">
+
+                <!-- Las opciones aparecerán con JavaScript -->
+
+            </div>
+
+            <p id="storyFeedback" class="story-feedback"></p>
+
+        </div>
+
+        <div id="storyEnding" class="story-ending hidden">
+
+            <div class="story-ending-icon">💜</div>
+
+            <h3>Y así fue como seguimos eligiéndonos...</h3>
+
+            <p id="storyEndingText"></p>
+
+            <div class="story-dedication">
+                <p>
+                    No sé exactamente qué capítulos nos esperan,
+                    pero sí sé con quién quiero escribirlos:
+                    contigo, mi coneja.
+                </p>
+
+                <strong>Con amor, tu persona favorita 💜</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     DIA 21: LA RULETA DE NUESTROS PLANES
+====================================== -->
+
+<div id="rouletteContainer" class="roulette-container hidden">
+
+    <div class="roulette-card">
+
+        <p class="roulette-label">UNA SORPRESA PARA NOSOTROS 💜</p>
+
+        <h3>La ruleta de nuestros planes 🎡</h3>
+
+        <p class="roulette-description">
+            Mi coneja, hoy dejarás que el destino elija nuestra próxima aventura.
+            ¡Gira la ruleta y descubre qué haremos juntos!
+        </p>
+
+        <div class="roulette-wheel-wrapper">
+
+            <div class="roulette-pointer">▼</div>
+
+            <div id="rouletteWheel" class="roulette-wheel">
+                <div class="roulette-center">💜</div>
+            </div>
+
+        </div>
+
+        <button id="spinRoulette" class="roulette-button">
+            GIRAR MI SUERTE ✨
+        </button>
+
+        <div id="rouletteResult" class="roulette-result hidden">
+            <div id="rouletteResultIcon" class="roulette-result-icon">💜</div>
+            <h4 id="rouletteResultTitle"></h4>
+            <p id="rouletteResultText"></p>
+        </div>
+
+        <p class="roulette-footer">
+            Mi plan favorito siempre será pasar tiempo contigo. 🐰
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     DIA 22: CARTAS PARA CADA MOMENTO
+====================================== -->
+
+<div id="lettersContainer" class="letters-container hidden">
+
+    <div class="letters-card">
+
+        <p class="letters-label">UN PEDACITO DE MI CORAZÓN 💜</p>
+
+        <h3>Un mensaje para cada momento 💌</h3>
+
+        <p class="letters-description">
+            Mi coneja, preparé cinco cartitas para ti.
+            Abre cada sobre cuando necesites recordar
+            lo mucho que te amo.
+        </p>
+
+        <div id="lettersGrid" class="letters-grid">
+
+            <!-- Los sobres aparecerán con JavaScript -->
+
+        </div>
+
+        <div id="letterMessage" class="letter-message hidden">
+
+            <div id="letterMessageIcon" class="letter-message-icon">💌</div>
+
+            <h4 id="letterMessageTitle"></h4>
+
+            <p id="letterMessageText"></p>
+
+            <button id="closeLetterMessage" class="letter-close-button">
+                VOLVER A LOS SOBRES 💜
+            </button>
+
+        </div>
+
+        <div id="lettersFinal" class="letters-final hidden">
+
+            <div class="letters-final-icon">💜</div>
+
+            <h3>Un pedacito de mí siempre estará contigo</h3>
+
+            <p>
+                No siempre podré estar a tu lado para abrazarte,
+                pero quiero que estas palabras te recuerden
+                que siempre tienes un pedacito de mí contigo.
+            </p>
+
+            <strong>Te amo, mi coneja. 🐰</strong>
+
+        </div>
+
+        <p class="letters-counter" id="lettersCounter">
+            0 de 5 cartitas descubiertas 💌
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ======================================
+     DIA 23: NUESTRO MUSEO DE RECUERDOS
+====================================== -->
+
+<div id="museumContainer" class="museum-container hidden">
+
+    <div class="museum-card">
+
+        <p class="museum-label">UN VIAJE POR NUESTRA HISTORIA 💜</p>
+
+        <h3>Nuestro museo de recuerdos 🖼️</h3>
+
+        <p class="museum-description">
+            Mi coneja, hoy quiero invitarte a recorrer un pequeño museo
+            que guarda algunos pedacitos de nuestra historia.
+            Toca cada cuadro y descubre lo que tengo para ti.
+        </p>
+
+        <div id="museumGallery" class="museum-gallery">
+
+            <!-- Los recuerdos aparecerán con JavaScript -->
+
+        </div>
+
+        <div id="museumMemory" class="museum-memory hidden">
+
+            <div id="museumMemoryIcon" class="museum-memory-icon">💜</div>
+
+            <h4 id="museumMemoryTitle"></h4>
+
+            <p id="museumMemoryText"></p>
+
+            <button id="closeMuseumMemory" class="museum-button">
+                VOLVER AL MUSEO 🖼️
+            </button>
+
+        </div>
+
+        <div id="museumFinal" class="museum-final hidden">
+
+            <div class="museum-final-icon">💜</div>
+
+            <h3>Lo más bonito de mi historia eres tú</h3>
+
+            <p>
+                Si pudiera volver a recorrer nuestra historia,
+                volvería a elegir cada momento que me llevó hasta ti.
+                Y si pudiera pedir algo para nuestro futuro,
+                sería seguir creando miles de recuerdos juntos.
+            </p>
+
+            <strong>Te amo, mi coneja. 🐰</strong>
+
+        </div>
+
+        <p id="museumCounter" class="museum-counter">
+            0 de 6 recuerdos descubiertos 📸
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ====================================== -->
+<!-- DIA 24: MI REGALO MAS BONITO ERES TU -->
+<!-- ====================================== -->
+
+<div id="finalDayContainer" class="final-day-container hidden">
+
+    <div class="final-day-card">
+
+        <p class="final-day-label">NUESTRO ÚLTIMO CAPÍTULO 💜</p>
+
+        <h3>Mi regalo más bonito eres tú 🐰</h3>
+
+        <p class="final-day-intro">
+            Mi coneja, llegamos al último día de este pequeño regalo.
+            Pero antes de terminar, tengo algo muy especial preparado para ti...
+        </p>
+
+        <div id="finalGiftBox" class="final-gift-box">
+            <div class="final-gift-icon">🎁</div>
+            <h4>Una última sorpresa</h4>
+            <p>Hay algo que quiero decirte desde el fondo de mi corazón.</p>
+            <button id="openFinalGift" class="final-day-button">
+                ABRIR MI ÚLTIMO REGALO 💜
+            </button>
+        </div>
+
+        <div id="finalMemories" class="final-memories hidden">
+
+            <h4>Tres momentos, una historia</h4>
+
+            <div class="final-memory">
+                <span>🌱</span>
+                <h5>Nuestro comienzo</h5>
+                <p>Todo comenzó con un simple "hola" que me hizo sonreír sin razón, una mirada que me robó el aliento, una chica que me robó el corazón y una historia que nunca imaginé poder vivir.</p>
+            </div>
+
+            <div class="final-memory">
+                <span>💜</span>
+                <h5>Nuestro presente</h5>
+                <p>Hoy tengo la fortuna de compartir momentos contigo y seguir descubriendo lo maravilloso que es tenerte en mi vida se que sucedieron errores pero de eso aprendimos juntos me encanta vivir dia tras dia a tu lado me encanta levantarme cada mañana y pensar que tengo alguien maravilloso a mi lado.</p>
+            </div>
+
+            <div class="final-memory">
+                <span>🌙</span>
+                <h5>Nuestro futuro</h5>
+                <p>Nos quedan muchísimas historias, abrazos, aventuras y sueños por cumplir. Se que no todo va ser facil se que van a aver caidas y subidas pero no me quiero rendir pq contigo tengo ese impulso de lograrlo todo y quiero seguir viviéndolos contigo. Porfavor nunca sueltes mi mano Te amo</p>
+            </div>
+
+            <button id="openFinalLetter" class="final-day-button">
+                TENGO ALGO MÁS QUE DECIRTE 
+            </button>
+
+        </div>
+
+        <div id="finalLetter" class="final-letter hidden">
+
+            <div class="final-letter-icon">💜</div>
+            <h4>Para mi vida hermosa, con todo mi amor</h4>
+
+            <div id="finalLetterContent" class="final-letter-content">
+                <!-- Aquí aparecerá nuestra carta final -->
+            </div>
+
+            <button id="finalQuestionButton" class="final-day-button">
+                CONTINUAR 💜
+            </button>
+
+        </div>
+
+        <div id="finalQuestion" class="final-question hidden">
+
+            <div class="final-question-icon">🥹</div>
+
+            <h4>¿Quieres seguir escribiendo esta historia conmigo?</h4>
+
+            <p>
+                Porque yo quiero seguir eligiéndote, creando recuerdos
+                y descubriendo nuevas razones para amarte.
+            </p>
+
+            <button id="yesFinalButton" class="final-day-button">
+                SÍ, CONTIGO SIEMPRE 💜
+            </button>
+
+        </div>
+
+        <div id="finalEnding" class="final-ending hidden">
+
+            <div class="final-ending-icon">😽💜</div>
+
+            <h3>24 días, infinitas razones para elegirte.</h3>
+
+            <p>
+                Este calendario termina aquí, pero nuestra historia
+                todavía tiene muchísimas páginas por escribir.
+            </p>
+
+            <strong>Te amo, mi coneja. 🐰</strong>
+
+            <button id="replayFinalLetter" class="final-day-button">
+                VOLVER A LEER MI CARTA 💌
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+        <!-- Cupón romántico del día 4 -->
+
+
+        <!-- Canción especial del día 3 -->
+
+
+
+
+<!-- Recuerdo fotográfico del día 2 -->
+
+
+
+<p class="modal-footer">Con todo mi amor, para ti ♡</p>
+
+    </div>
+
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

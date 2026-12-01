@@ -1,0 +1,4364 @@
+/* ============================================================
+   CALENDARIO DE ADVIENTO - MI CONEJA 💜
+   MAPA DE ESTILOS
+   - Variables, reinicio y estilos generales.
+   - Pantalla de bienvenida y calendario.
+   - Modal de sorpresas.
+   - Estilos específicos de los días 1 al 24.
+   - Adaptaciones responsive y animaciones.
+   Se conservan las reglas originales para no alterar el diseño.
+============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+    --purple-dark: #241634;
+    --purple-medium: #493064;
+    --purple: #A77BE8;
+    --lavender: #DCC7FA;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #1D122B,
+        #352047,
+        #241634
+    );
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+.welcome-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    animation: appear 1.3s ease;
+}
+
+.sparkle {
+    display: block;
+    color: var(--lavender);
+    font-size: 30px;
+    margin-bottom: 35px;
+    animation: glow 2s infinite alternate;
+}
+
+.subtitle {
+    color: #C6A6E8;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 9vw, 72px);
+    font-weight: 400;
+    color: #F0E5FF;
+}
+
+.heart {
+    font-size: 55px;
+    color: #C99BFF;
+    margin: 15px 0;
+    animation: heartbeat 2s infinite;
+}
+
+.description {
+    max-width: 380px;
+    margin: 0 auto;
+    line-height: 1.9;
+    font-size: 15px;
+    color: #D1C0E2;
+    font-weight: 300;
+}
+
+.start-button {
+    margin-top: 40px;
+    padding: 17px 30px;
+    border: 1px solid #C5A1F0;
+    border-radius: 50px;
+    background: linear-gradient(
+        135deg,
+        #A77BE8,
+        #7952B3
+    );
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 25px #A77BE844;
+}
+
+.start-button:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 0 35px #BB91FF99;
+}
+
+.start-button span {
+    margin-left: 10px;
+}
+
+.footer-message {
+    margin-top: 35px;
+    font-size: 12px;
+    color: #AD96C5;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    color: #E8D7FF;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes glow {
+    from {
+        opacity: 0.5;
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 20px #DCC7FA;
+    }
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@media (max-width: 480px) {
+    .description {
+        font-size: 14px;
+    }
+
+    .start-button {
+        padding: 15px 22px;
+    }
+}
+
+
+/* Ocultar pantallas */
+.hidden {
+    display: none !important;
+}
+
+/* Transición entre pantallas */
+.welcome-screen,
+.calendar-screen {
+    animation: appear 1s ease;
+}
+
+/* Contenedor del calendario */
+.calendar-screen {
+    min-height: 100vh;
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Encabezado */
+.calendar-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.calendar-header h1 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+
+/* Progreso */
+.progress-container {
+    max-width: 350px;
+    height: 8px;
+    background: #FFFFFF20;
+    border-radius: 20px;
+    margin: 30px auto 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #A77BE8, #E4CBFF);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.progress-text {
+    color: #CDB9E4;
+    font-size: 12px;
+}
+
+/* Cuadrícula */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+/* Puertas */
+.door {
+    min-height: 125px;
+    border: 1px solid #B58CE8;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #594078, #352047);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.35s ease;
+    box-shadow: 0 8px 25px #00000025;
+}
+
+.door:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 0 25px #B58CE866;
+}
+
+.door-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+}
+
+.door-icon {
+    font-size: 19px;
+}
+
+.door.locked {
+    opacity: 0.65;
+    cursor: not-allowed;
+    border-color: #79658D;
+}
+
+.door.unlocked {
+    background: linear-gradient(145deg, #A77BE8, #7750A8);
+}
+
+.door.opened {
+    background: linear-gradient(145deg, #72518D, #493064);
+    border-color: #E4CBFF;
+}
+
+.calendar-footer {
+    text-align: center;
+    color: #BDA8D3;
+    font-size: 13px;
+    margin-top: 45px;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .door {
+        min-height: 105px;
+    }
+
+    .door-number {
+        font-size: 27px;
+    }
+
+    .calendar-screen {
+        padding: 45px 15px;
+    }
+
+}
+
+/* Fondo de la ventana */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #10091CCC;
+    backdrop-filter: blur(9px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    animation: appear 0.4s ease;
+}
+
+/* Tarjeta de sorpresa */
+.surprise-modal {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+
+    padding: 45px 30px;
+    border: 1px solid #C5A1F0;
+    border-radius: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #493064,
+        #241634
+    );
+
+    text-align: center;
+    box-shadow: 0 0 60px #A77BE844;
+    animation: modalAppear 0.5s ease;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+
+    background: none;
+    border: none;
+    color: white;
+
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.modal-decoration {
+    display: block;
+    color: #DCC7FA;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.modal-day {
+    color: #C6A6E8;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.surprise-modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    margin: 15px 0;
+    color: #F0E5FF;
+}
+
+.modal-icon {
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+.modal-description {
+    color: #D1C0E2;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.modal-footer {
+    color: #BDA8D3;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* ======================================
+   CARTA ROMÁNTICA - DÍA 1
+====================================== */
+
+.letter-container {
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+.letter-paper {
+    position: relative;
+    padding: 30px 25px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #FFF9FF, #F0E3FA);
+    color: #493064;
+    box-shadow: 0 12px 35px #00000035;
+    text-align: left;
+    overflow: hidden;
+}
+
+.letter-paper::before {
+    content: "♡";
+    position: absolute;
+    right: 12px;
+    bottom: -35px;
+    font-size: 130px;
+    color: #A77BE8;
+    opacity: 0.08;
+}
+
+.letter-heart {
+    display: block;
+    text-align: center;
+    font-size: 35px;
+    color: #A77BE8;
+    margin-bottom: 15px;
+}
+
+.letter-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-style: italic;
+    margin-bottom: 20px;
+    color: #7952A5;
+}
+
+.letter-text {
+    font-size: 13px;
+    line-height: 2;
+    color: #493064;
+    text-align: justify;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    text-align: right;
+    line-height: 1.8;
+    margin-top: 25px;
+    color: #7952A5;
+}
+/* ======================================
+   FOTOGRAFÍA ESPECIAL - DÍA 2
+====================================== */
+
+.photo-container {
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+.photo-frame {
+    max-width: 340px;
+    margin: 0 auto;
+    padding: 12px 12px 20px;
+    background: #FFF9FF;
+    border-radius: 8px;
+    box-shadow: 0 12px 35px #00000050;
+    transform: rotate(-2deg);
+    transition: transform 0.4s ease;
+}
+
+.photo-frame:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.photo-caption {
+    color: #493064;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    padding: 15px 8px 0;
+}
+/* Animación para revelar la fotografía */
+#photoFrame:not(.hidden) {
+    animation: photoReveal 1.2s ease forwards;
+}
+
+@keyframes photoReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.65) rotate(-8deg);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(-2deg);
+        filter: blur(0);
+    }
+}
+
+.reveal-photo-button {
+    padding: 14px 22px;
+    border: 1px solid #DCC7FA;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #A77BE8, #7952B3);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px #A77BE844;
+}
+
+.reveal-photo-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #C5A1F0;
+}
+/* ======================================
+   CANCIÓN ESPECIAL - DÍA 3
+====================================== */
+
+.music-container {
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+.music-card {
+    max-width: 340px;
+    margin: auto;
+    padding: 30px 22px;
+    border: 1px solid #C5A1F0;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #654987, #352047);
+    box-shadow: 0 12px 35px #00000040;
+    text-align: center;
+}
+
+.music-heart {
+    font-size: 55px;
+    color: #E8D7FF;
+    animation: heartbeat 1.8s infinite;
+}
+
+.music-label {
+    color: #DCC7FA;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin: 15px 0;
+}
+
+.music-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: white;
+}
+
+.music-artist {
+    color: #DCC7FA;
+    margin-top: 5px;
+}
+
+.music-message {
+    color: #F0E5FF;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 22px 0;
+}
+
+.music-button {
+    display: inline-block;
+    padding: 14px 20px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #C49AF5, #9466CA);
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.music-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #DCC7FA88;
+}
+.youtube-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px #00000050;
+}
+
+.youtube-player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+/* ======================================
+   CUPÓN ROMÁNTICO - DÍA 4
+====================================== */
+
+.coupon-container {
+    margin-top: 25px;
+    animation: appear 1s ease;
+}
+
+.coupon-card {
+    max-width: 350px;
+    margin: auto;
+    padding: 30px 23px;
+    border: 2px dashed #DCC7FA;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #F8EEFF, #E5D3FA);
+    color: #493064;
+    box-shadow: 0 12px 35px #00000040;
+    text-align: center;
+}
+
+.coupon-decoration {
+    color: #A77BE8;
+    font-size: 28px;
+}
+
+.coupon-label {
+    margin: 15px 0;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #7952A5;
+}
+
+.coupon-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.coupon-description {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.coupon-seal {
+    font-size: 42px;
+    color: #A77BE8;
+    margin: 20px 0;
+}
+
+.coupon-button {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #A77BE8, #7952B3);
+    color: white;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.coupon-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #A77BE877;
+}
+
+.coupon-button:disabled {
+    opacity: 0.7;
+    cursor: default;
+}
+
+.coupon-message {
+    margin-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    line-height: 1.8;
+    color: #7952A5;
+}
+/* ======================================
+   JUEGO DE PREGUNTAS - DÍA 5
+====================================== */
+
+.quiz-container {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.quiz-card {
+    background: linear-gradient(145deg, #f8f0ff, #eee2ff);
+    border: 1px solid #d8c1f5;
+    border-radius: 22px;
+    padding: 25px;
+    text-align: center;
+    color: #38234f;
+    box-shadow: 0 8px 25px rgba(80, 40, 120, 0.12);
+}
+
+.quiz-label {
+    color: #9b70c9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.quiz-card h3 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+#quizProgress {
+    color: #9878b8;
+    font-size: 13px;
+}
+
+.quiz-card h4 {
+    font-size: 17px;
+    margin: 22px 0;
+}
+
+.quiz-answers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quiz-answer {
+    background: white;
+    color: #563b70;
+    border: 1px solid #d9c4ef;
+    border-radius: 12px;
+    padding: 13px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.quiz-answer:hover:not(:disabled) {
+    background: #e8d7fa;
+    transform: translateY(-2px);
+}
+
+.quiz-answer:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.quiz-answer.correct-answer {
+    background: #d9f3df;
+    border-color: #8bc99a;
+}
+
+.quiz-answer.wrong-answer {
+    background: #f8dfe5;
+    border-color: #e6a4b3;
+}
+
+.quiz-feedback {
+    color: #8055a5;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+.quiz-button {
+    background: #a77be8;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.quiz-button:hover {
+    background: #895acb;
+    transform: scale(1.04);
+}
+
+.quiz-result {
+    padding: 15px 0;
+}
+
+.quiz-result h3 {
+    color: #895acb;
+}
+
+.quiz-result p {
+    line-height: 1.6;
+}
+/* ======================================
+   JUEGO DE MEMORIA - DÍA 6
+====================================== */
+
+.memory-container {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.memory-card-game {
+    background: linear-gradient(145deg, #f8f0ff, #eee2ff);
+    border: 1px solid #d8c1f5;
+    border-radius: 22px;
+    padding: 25px 18px;
+    text-align: center;
+    color: #38234f;
+    box-shadow: 0 8px 25px rgba(80, 40, 120, 0.12);
+}
+
+.memory-label {
+    color: #9b70c9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.memory-card-game h3 {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.memory-instruction {
+    color: #80649b;
+    font-size: 13px;
+}
+
+.memory-info {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 22px 0;
+    color: #8055a5;
+    font-size: 13px;
+}
+
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.memory-card {
+    aspect-ratio: 1 / 1;
+    border: 1px solid #cdb2ed;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #b995e9, #9168cb);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(80, 40, 120, 0.15);
+    transition: transform 0.25s, background 0.25s;
+}
+
+.memory-card:hover {
+    transform: translateY(-3px);
+}
+
+.memory-card.flipped {
+    background: #ffffff;
+    color: #8055a5;
+}
+
+.memory-card.matched {
+    background: #e4d6f5;
+    border-color: #a77be8;
+    cursor: default;
+    opacity: 0.8;
+}
+
+.memory-result {
+    margin-top: 25px;
+    padding: 18px;
+    background: #ffffff;
+    border-radius: 16px;
+    color: #68468a;
+    line-height: 1.6;
+}
+
+.memory-button {
+    background: #a77be8;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.memory-button:hover {
+    background: #895acb;
+}
+
+@media (max-width: 400px) {
+    .memory-board {
+        gap: 7px;
+    }
+
+    .memory-card {
+        font-size: 21px;
+    }
+}
+/* ======================================
+   7 RAZONES DE AMOR - DÍA 7
+====================================== */
+
+.reasons-container {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.reasons-card {
+    background: linear-gradient(145deg, #f8f0ff, #eee2ff);
+    border: 1px solid #d8c1f5;
+    border-radius: 22px;
+    padding: 25px 18px;
+    text-align: center;
+    color: #38234f;
+    box-shadow: 0 8px 25px rgba(80, 40, 120, 0.12);
+}
+
+.reasons-label {
+    color: #9b70c9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.reasons-card h3 {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.reasons-instruction {
+    color: #80649b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 300px;
+    margin: 25px auto;
+    justify-items: center;
+}
+
+.reason-heart {
+    width: 58px;
+    height: 58px;
+    border: 1px solid #d8c1f5;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #c7a5f2, #a77be8);
+    color: white;
+    font-size: 34px;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(80, 40, 120, 0.15);
+    transition: 0.3s;
+}
+
+.reason-heart:hover {
+    transform: scale(1.15);
+}
+
+.reason-heart.discovered {
+    background: #f5e5ff;
+    border-color: #c49be9;
+    cursor: default;
+    animation: heartReveal 0.6s ease;
+}
+
+@keyframes heartReveal {
+    0% {
+        transform: scale(0.6);
+    }
+    60% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.reason-message {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    padding: 13px;
+    background: white;
+    color: #68468a;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    animation: appear 0.5s ease;
+}
+
+.reasons-progress {
+    color: #895acb;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.reasons-final {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #68468a;
+    line-height: 1.7;
+    animation: appear 0.8s ease;
+}
+
+.reasons-final span {
+    font-weight: bold;
+    color: #a77be8;
+}
+
+@media (max-width: 400px) {
+    .reasons-grid {
+        gap: 10px;
+    }
+
+    .reason-heart {
+        width: 52px;
+        height: 52px;
+    }
+}
+/* ======================================
+   MODAL RESPONSIVE Y DESPLAZAMIENTO
+====================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px 12px;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+.surprise-modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    margin: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.surprise-modal * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+/* ======================================
+   RESPONSIVE - DÍA 7
+====================================== */
+
+.reasons-card {
+    width: 100%;
+    padding: 25px 16px;
+}
+
+.reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+    width: 100%;
+    max-width: 400px;
+    margin: 25px auto;
+    align-items: start;
+}
+
+.reason-item {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.reason-heart {
+    flex-shrink: 0;
+}
+
+.reason-message {
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+    text-align: center;
+    padding: 13px 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.reasons-progress {
+    text-align: center;
+}
+
+.reasons-final {
+    width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* Celulares pequeños */
+@media (max-width: 360px) {
+    .reasons-grid {
+        grid-template-columns: 1fr;
+        max-width: 250px;
+    }
+
+    .reasons-card {
+        padding: 20px 12px;
+    }
+}
+
+/* Tablets y computadores */
+@media (min-width: 700px) {
+    .reasons-grid {
+        max-width: 440px;
+        gap: 22px;
+    }
+}
+/* BOTÓN PARA VOLVER A LA PORTADA */
+.calendar-home {
+    display: flex;
+    justify-content: center;
+    margin: 25px auto 15px;
+    padding: 0 15px;
+}
+
+.back-home-button {
+    background: transparent;
+    color: #E9DDFB;
+    border: 1px solid #A77BE8;
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-home-button:hover {
+    background: #A77BE8;
+    color: #241634;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(167, 123, 232, 0.3);
+}
+
+/* ======================================
+   JUEGO DEL DIA 8 - LOVE QUIZ
+====================================== */
+
+.love-quiz-container {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.love-quiz-card {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 28px 20px;
+    background: linear-gradient(145deg, #38234F, #241634);
+    border: 1px solid rgba(167, 123, 232, 0.35);
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.love-quiz-label {
+    color: #C9A8F5;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.love-quiz-card h3 {
+    color: #F2E9FF;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+#loveQuizProgress {
+    color: #D8C5F3;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.love-quiz-progress {
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+#loveQuizProgressBar {
+    width: 20%;
+    height: 100%;
+    background: linear-gradient(90deg, #A77BE8, #E9DDFB);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#loveQuizQuestion {
+    color: #FFFFFF;
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+.love-quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.love-quiz-option {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid rgba(201, 168, 245, 0.4);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #F2E9FF;
+    font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.love-quiz-option:not(:disabled):hover {
+    background: rgba(167, 123, 232, 0.2);
+    transform: translateY(-2px);
+}
+
+.love-quiz-option.correct {
+    background: rgba(87, 170, 120, 0.2);
+    border-color: #75D49A;
+    color: #B8FFD0;
+}
+
+.love-quiz-option.incorrect {
+    background: rgba(220, 90, 110, 0.15);
+    border-color: #E88A9B;
+    color: #FFC1CC;
+}
+
+.love-quiz-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.love-quiz-feedback {
+    min-height: 24px;
+    color: #E9DDFB;
+    font-size: 13px;
+    margin: 18px 0 8px;
+}
+
+.love-quiz-next,
+#loveQuizRestart {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #A77BE8, #D8B9FF);
+    color: #241634;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.love-quiz-next:hover,
+#loveQuizRestart:hover {
+    transform: scale(1.04);
+}
+
+.love-quiz-final {
+    color: #F2E9FF;
+    padding-top: 10px;
+}
+
+.love-quiz-result-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.love-quiz-final h3 {
+    color: #E9DDFB;
+}
+
+.love-quiz-final strong {
+    display: block;
+    color: #D8B9FF;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.love-quiz-final p {
+    color: #D8C5F3;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 400px) {
+    .love-quiz-card {
+        padding: 23px 15px;
+    }
+
+    .love-quiz-card h3 {
+        font-size: 20px;
+    }
+
+    #loveQuizQuestion {
+        font-size: 15px;
+    }
+}
+
+/* ======================================
+   DIA 9 - EL JARDIN DE MI AMOR
+====================================== */
+
+.garden-container {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.garden-card {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 28px 18px;
+    background: linear-gradient(145deg, #38234F, #241634);
+    border: 1px solid rgba(167, 123, 232, 0.35);
+    border-radius: 24px;
+    text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.garden-label {
+    color: #D8B9FF;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.garden-card h3 {
+    color: #F2E9FF;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.garden-instruction {
+    color: #D8C5F3;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.garden-flowers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 12px;
+    width: 100%;
+    max-width: 390px;
+    margin: 0 auto;
+}
+
+.garden-flower-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.garden-flower {
+    width: 75px;
+    height: 75px;
+    border: 1px solid rgba(216, 185, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(167, 123, 232, 0.13);
+    font-size: 38px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.garden-flower:hover {
+    transform: scale(1.12);
+    background: rgba(167, 123, 232, 0.3);
+    box-shadow: 0 0 20px rgba(167, 123, 232, 0.3);
+}
+
+.garden-flower.bloomed {
+    background: rgba(167, 123, 232, 0.25);
+    border-color: #D8B9FF;
+    animation: flowerBloom 0.5s ease;
+}
+
+@keyframes flowerBloom {
+    0% {
+        transform: scale(0.5) rotate(-20deg);
+    }
+    70% {
+        transform: scale(1.2) rotate(10deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+    }
+}
+
+.garden-message {
+    width: 100%;
+    color: #E9DDFB;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+    padding: 10px 7px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(216, 185, 255, 0.2);
+    border-radius: 12px;
+    box-sizing: border-box;
+    animation: flowerMessage 0.4s ease;
+}
+
+@keyframes flowerMessage {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.garden-progress {
+    color: #D8B9FF;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+.garden-final {
+    margin-top: 25px;
+    padding: 20px 14px;
+    background: rgba(167, 123, 232, 0.13);
+    border: 1px solid rgba(216, 185, 255, 0.3);
+    border-radius: 18px;
+    animation: flowerMessage 0.6s ease;
+}
+
+.garden-final-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.garden-final h3 {
+    color: #E9DDFB;
+    font-size: 19px;
+}
+
+.garden-final p {
+    color: #D8C5F3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 380px) {
+    .garden-card {
+        padding: 23px 12px;
+    }
+
+    .garden-flowers {
+        gap: 16px 8px;
+    }
+
+    .garden-flower {
+        width: 65px;
+        height: 65px;
+        font-size: 32px;
+    }
+
+    .garden-message {
+        font-size: 11px;
+    }
+}
+
+/* ======================================
+   DIA 10 - UNA CITA CONTIGO
+====================================== */
+
+.date-container {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.date-card {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 28px 18px;
+    background: linear-gradient(145deg, #38234F, #241634);
+    border: 1px solid rgba(167, 123, 232, 0.35);
+    border-radius: 24px;
+    text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.date-label {
+    color: #D8B9FF;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.date-card h3 {
+    color: #F2E9FF;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.date-instruction {
+    color: #E9DDFB;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.date-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.date-choice {
+    width: 100%;
+    padding: 16px 12px;
+    border: 1px solid rgba(216, 185, 255, 0.35);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #F2E9FF;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.date-choice:hover {
+    background: rgba(167, 123, 232, 0.25);
+    border-color: #D8B9FF;
+    transform: translateY(-3px);
+}
+
+.date-progress {
+    color: #C9A8F5;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+}
+
+.date-final {
+    margin-top: 15px;
+    padding: 20px 14px;
+    background: rgba(167, 123, 232, 0.12);
+    border: 1px solid rgba(216, 185, 255, 0.3);
+    border-radius: 18px;
+    animation: flowerMessage 0.6s ease;
+}
+
+.date-final-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.date-final-label {
+    color: #D8B9FF;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.date-final h3 {
+    color: #F2E9FF;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.date-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.date-summary p {
+    padding: 13px 10px;
+    margin: 0;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #E9DDFB;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.date-summary strong {
+    color: #D8B9FF;
+}
+
+.date-love-message {
+    color: #E9DDFB;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.date-accept-button,
+.date-restart-button {
+    width: 100%;
+    padding: 14px 12px;
+    border: none;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.date-accept-button {
+    background: linear-gradient(135deg, #A77BE8, #D8B9FF);
+    color: #241634;
+}
+
+.date-restart-button {
+    margin-top: 12px;
+    background: transparent;
+    border: 1px solid #A77BE8;
+    color: #E9DDFB;
+}
+
+.date-accept-button:hover,
+.date-restart-button:hover {
+    transform: translateY(-3px);
+}
+
+.date-accepted-message {
+    color: #D8B9FF;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+@media (max-width: 380px) {
+    .date-card {
+        padding: 23px 12px;
+    }
+
+    .date-card h3 {
+        font-size: 20px;
+    }
+
+    .date-choice {
+        font-size: 12px;
+    }
+}
+
+/* ======================================
+   DIA 11: ADIVINA LO QUE PIENSO DE TI
+====================================== */
+
+.guess-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.guess-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 30px 25px;
+    border-radius: 24px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #f3eaff);
+    box-shadow: 0 12px 35px rgba(56, 35, 79, 0.12);
+}
+
+.guess-label {
+    color: #9870c5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.guess-card h3 {
+    color: #38234F;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.guess-instruction {
+    color: #695779;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.guess-progress {
+    color: #9870c5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin: 20px 0;
+}
+
+.guess-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.guess-option {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #e0d0f3;
+    border-radius: 15px;
+    background: white;
+    color: #49345d;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.guess-option:hover:not(:disabled) {
+    background: #f0e5ff;
+    transform: translateY(-2px);
+}
+
+.guess-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.guess-option.guess-correct {
+    background: #e5f5e9;
+    border-color: #8ac99a;
+    color: #286b3a;
+}
+
+.guess-option.guess-incorrect {
+    background: #ffebed;
+    border-color: #e6a1a8;
+    color: #a13d4b;
+}
+
+.guess-feedback {
+    color: #76558f;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 18px 0;
+}
+
+.guess-next,
+#guessRestart {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    margin-top: 15px;
+    background: #7549a3;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.guess-next:hover,
+#guessRestart:hover {
+    background: #523276;
+    transform: translateY(-2px);
+}
+
+.guess-final {
+    padding: 20px 5px;
+    color: #695779;
+    line-height: 1.7;
+}
+
+.guess-final-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.guess-final strong {
+    display: block;
+    color: #7549a3;
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+@media (max-width: 480px) {
+    .guess-container {
+        padding: 12px;
+    }
+
+    .guess-card {
+        padding: 25px 17px;
+    }
+
+    .guess-card h3 {
+        font-size: 21px;
+    }
+}
+
+/* ======================================
+   DIA 12: NUESTRO PEQUEÑO UNIVERSO
+====================================== */
+
+.universe-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.universe-card {
+    width: 100%;
+    max-width: 540px;
+    padding: 30px 25px;
+    border-radius: 25px;
+    text-align: center;
+    color: #f5eaff;
+    background: radial-gradient(circle at top, #65418a, #241634 75%);
+    box-shadow: 0 15px 40px rgba(36, 22, 52, 0.25);
+    overflow: hidden;
+}
+
+.universe-label {
+    color: #e0c2ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.universe-card h3 {
+    color: #fff3ff;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.universe-instruction {
+    color: #e5d4f5;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.universe-stars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    max-width: 350px;
+    margin: 25px auto;
+}
+
+.universe-star {
+    width: 62px;
+    height: 62px;
+    margin: auto;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f5dfff;
+    font-size: 35px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    animation: universeGlow 2s infinite alternate;
+}
+
+.universe-star:hover {
+    transform: scale(1.2);
+    background: rgba(208, 166, 255, 0.25);
+}
+
+.universe-star-opened {
+    background: rgba(218, 181, 255, 0.2);
+    color: #fff;
+    animation: none;
+    cursor: default;
+}
+
+@keyframes universeGlow {
+    from {
+        text-shadow: 0 0 5px #d9aaff;
+        box-shadow: 0 0 8px rgba(217, 170, 255, 0.15);
+    }
+
+    to {
+        text-shadow: 0 0 18px #fff;
+        box-shadow: 0 0 18px rgba(217, 170, 255, 0.35);
+    }
+}
+
+.universe-message {
+    grid-column: 1 / -1;
+    padding: 16px;
+    border: 1px solid rgba(225, 197, 255, 0.3);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff3ff;
+    font-size: 14px;
+    line-height: 1.7;
+    animation: universeAppear 0.5s ease;
+}
+
+@keyframes universeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.universe-progress {
+    color: #e2c7ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 20px 0;
+}
+
+.universe-final {
+    padding: 22px 12px;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    animation: universeAppear 0.8s ease;
+}
+
+.universe-final span {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.universe-final h3 {
+    color: #f0d8ff;
+    font-size: 22px;
+}
+
+.universe-final p {
+    color: #eadcf5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media (max-width: 480px) {
+    .universe-container {
+        padding: 12px;
+    }
+
+    .universe-card {
+        padding: 25px 16px;
+    }
+
+    .universe-stars {
+        gap: 12px;
+    }
+
+    .universe-star {
+        width: 55px;
+        height: 55px;
+        font-size: 30px;
+    }
+}
+
+/* ======================================
+   DIA 13: LA MAQUINA DEL TIEMPO
+====================================== */
+
+.time-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.time-card {
+    width: 100%;
+    max-width: 540px;
+    padding: 30px 25px;
+    border-radius: 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #eee3fa);
+    box-shadow: 0 12px 35px rgba(56, 35, 79, 0.15);
+}
+
+.time-label {
+    color: #9870c5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.time-card h3 {
+    color: #38234F;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.time-instruction {
+    color: #695779;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.time-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.time-choice {
+    width: 100%;
+    padding: 18px;
+    border: 1px solid #dfc9f5;
+    border-radius: 17px;
+    background: white;
+    color: #654487;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.time-choice:hover:not(:disabled) {
+    background: #f2e7ff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(117, 73, 163, 0.12);
+}
+
+.time-choice-opened {
+    background: #eee4f8;
+    border-color: #b99bd8;
+    color: #9870c5;
+    cursor: default;
+}
+
+.time-message {
+    padding: 23px 18px;
+    margin-top: 22px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #f6edff, #fff);
+    border: 1px solid #e5d4f5;
+    animation: timeAppear 0.6s ease;
+}
+
+.time-message-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.time-message h3 {
+    color: #7549a3;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.time-message p {
+    color: #695779;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.time-final {
+    padding: 25px 15px;
+    margin-top: 22px;
+    border-top: 1px solid #dfc9f5;
+    animation: timeAppear 0.8s ease;
+}
+
+.time-final span {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.time-final h3 {
+    color: #7549a3;
+    font-size: 22px;
+}
+
+.time-final p {
+    color: #695779;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@keyframes timeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .time-container {
+        padding: 12px;
+    }
+
+    .time-card {
+        padding: 25px 17px;
+    }
+
+    .time-card h3 {
+        font-size: 21px;
+    }
+}
+
+/* ======================================
+   DIA 14: EL COFRE DE LOS TESOROS
+====================================== */
+
+.treasure-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.treasure-card {
+    width: 100%;
+    max-width: 540px;
+    padding: 30px 25px;
+    border-radius: 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #eee3fa);
+    box-shadow: 0 12px 35px rgba(56, 35, 79, 0.15);
+}
+
+.treasure-label {
+    color: #9870c5;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.treasure-card h3 {
+    color: #38234F;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.treasure-instruction {
+    color: #695779;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.treasure-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.treasure-gift {
+    min-height: 125px;
+    padding: 18px 12px;
+    border: 1px solid #dfc9f5;
+    border-radius: 18px;
+    background: white;
+    color: #654487;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s ease;
+}
+
+.treasure-gift:hover:not(:disabled) {
+    transform: translateY(-5px);
+    background: #f7efff;
+    box-shadow: 0 8px 18px rgba(117, 73, 163, 0.13);
+}
+
+.treasure-icon {
+    font-size: 35px;
+}
+
+.treasure-gift-title {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.treasure-opened {
+    background: #f0e5fb;
+    border-color: #b99bd8;
+    cursor: default;
+}
+
+.treasure-message {
+    grid-column: 1 / -1;
+    padding: 20px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #f5eaff, #fff);
+    border: 1px solid #e3d1f4;
+    animation: treasureAppear 0.5s ease;
+}
+
+.treasure-message h4 {
+    color: #7549a3;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.treasure-message p {
+    color: #695779;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.treasure-progress {
+    color: #9870c5;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 22px 0;
+}
+
+.treasure-final {
+    padding: 22px 12px;
+    margin-top: 20px;
+    border-top: 1px solid #dfc9f5;
+    animation: treasureAppear 0.8s ease;
+}
+
+.treasure-final span {
+    display: block;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.treasure-final h3 {
+    color: #7549a3;
+    font-size: 22px;
+}
+
+.treasure-final p {
+    color: #695779;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@keyframes treasureAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .treasure-container {
+        padding: 12px;
+    }
+
+    .treasure-card {
+        padding: 25px 16px;
+    }
+
+    .treasure-card h3 {
+        font-size: 21px;
+    }
+
+    .treasure-gift {
+        min-height: 110px;
+    }
+}
+
+/* ======================================
+   DIA 15: NUESTRA VAQUITA 🐮
+====================================== */
+
+.cow-container {
+    width: 100%;
+    padding: 20px 12px;
+}
+
+.cow-card {
+    max-width: 520px;
+    margin: auto;
+    padding: 25px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #f5eaff);
+    border: 1px solid #ead8ff;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(80, 40, 110, 0.10);
+}
+
+.cow-label {
+    color: #a77be8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.cow-card h3 {
+    color: #38234f;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.cow-description {
+    color: #806b91;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.cow-scene {
+    position: relative;
+    overflow: hidden;
+    margin: 22px 0 15px;
+    padding: 30px 10px 0;
+    min-height: 190px;
+    border-radius: 22px;
+    background: linear-gradient(#e9dcff, #fff0f7);
+}
+
+.cow-character {
+    position: relative;
+    z-index: 2;
+    font-size: 105px;
+    line-height: 1.5;
+    display: inline-block;
+    animation: cowBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 7px 5px rgba(80, 40, 100, 0.12));
+}
+
+.cow-cloud {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0.8;
+}
+
+.cloud-one {
+    top: 20px;
+    left: 35px;
+}
+
+.cloud-two {
+    top: 40px;
+    right: 35px;
+}
+
+.cow-ground {
+    position: relative;
+    z-index: 3;
+    font-size: 22px;
+    letter-spacing: 5px;
+    padding: 0 0 10px;
+}
+
+@keyframes cowBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(2deg);
+    }
+}
+
+.cow-card h4 {
+    color: #7546a5;
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.cow-message {
+    color: #9473aa;
+    font-size: 14px;
+    min-height: 25px;
+}
+
+.cow-stats {
+    display: grid;
+    gap: 14px;
+    text-align: left;
+    margin: 25px 0;
+}
+
+.cow-stat span {
+    display: block;
+    color: #674b7d;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.cow-progress {
+    height: 12px;
+    background: #eadcf5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.cow-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #c49bea, #9562d2);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.cow-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.cow-actions button {
+    border: none;
+    border-radius: 15px;
+    padding: 13px 8px;
+    background: #eadcff;
+    color: #67418a;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.cow-actions button:hover {
+    background: #d9c0fa;
+    transform: translateY(-3px);
+}
+
+.cow-footer {
+    margin-top: 22px;
+    color: #a184b4;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .cow-card {
+        padding: 20px 14px;
+    }
+
+    .cow-character {
+        font-size: 85px;
+    }
+
+    .cow-actions button {
+        font-size: 12px;
+    }
+}
+
+/* ======================================
+   DIA 16: SOPA DE LETRAS 💜
+====================================== */
+
+.word-search-container {
+    width: 100%;
+    padding: 20px 12px;
+}
+
+.word-search-card {
+    max-width: 540px;
+    margin: auto;
+    padding: 25px 18px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #f3eaff);
+    border: 1px solid #ead8ff;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(80, 40, 110, 0.10);
+}
+
+.word-search-label {
+    color: #a77be8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.word-search-card h3 {
+    color: #38234f;
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.word-search-description {
+    color: #806b91;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.word-search-progress {
+    margin: 20px auto;
+    padding: 12px;
+    background: #eadcff;
+    color: #67418a;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.word-search-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    max-width: 420px;
+    margin: 20px auto;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.word-search-letter {
+    aspect-ratio: 1;
+    min-width: 0;
+    border: 1px solid #e4d1f7;
+    border-radius: 7px;
+    background: #fff;
+    color: #67418a;
+    font-size: clamp(11px, 3.5vw, 16px);
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    transition: 0.2s;
+}
+
+.word-search-letter.selected {
+    background: #cba8f4;
+    color: white;
+    border-color: #a77be8;
+}
+
+.word-search-letter.found {
+    background: #b9dfc3;
+    color: #315d3d;
+    border-color: #8fc49e;
+}
+
+.word-search-message {
+    min-height: 24px;
+    color: #906bb2;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.word-search-list {
+    margin-top: 25px;
+    padding: 17px;
+    background: #fff;
+    border-radius: 18px;
+}
+
+.word-search-list h4 {
+    color: #67418a;
+    margin: 0 0 15px;
+}
+
+#wordSearchWords {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+}
+
+.word-search-word {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #f0e5fc;
+    color: #67418a;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.word-search-word.found {
+    background: #d8efdc;
+    color: #397348;
+    text-decoration: line-through;
+}
+
+.word-search-final {
+    margin-top: 22px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f2e6ff, #ffeafa);
+    border-radius: 18px;
+    animation: wordSearchAppear 0.6s ease;
+}
+
+.word-search-final span {
+    font-size: 38px;
+}
+
+.word-search-final h3 {
+    color: #7546a5;
+}
+
+.word-search-final p {
+    color: #806b91;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.word-search-restart {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 20px;
+    background: #a77be8;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.word-search-restart:hover {
+    background: #8756c4;
+    transform: translateY(-2px);
+}
+
+@keyframes wordSearchAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 400px) {
+    .word-search-card {
+        padding: 20px 10px;
+    }
+
+    .word-search-grid {
+        gap: 3px;
+    }
+
+    .word-search-letter {
+        border-radius: 5px;
+    }
+}
+
+/* ======================================
+   DIA 17: LA QUIMICA DE NUESTRO AMOR
+====================================== */
+
+.chemistry-container {
+    width: 100%;
+    padding: 20px 12px;
+}
+
+.chemistry-card {
+    max-width: 550px;
+    margin: auto;
+    padding: 28px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #f1e7ff);
+    border: 1px solid #e4d1f7;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(80, 40, 110, .12);
+}
+
+.chemistry-label {
+    color: #a77be8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.chemistry-card h3 {
+    color: #38234f;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.chemistry-description {
+    color: #806b91;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.chemistry-intro {
+    margin: 25px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #eee0ff, #ffeafa);
+    border-radius: 20px;
+}
+
+.chemistry-intro span {
+    font-size: 45px;
+    display: block;
+    animation: chemistryFloat 2s infinite ease-in-out;
+}
+
+.chemistry-intro p {
+    color: #67418a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.chemistry-start,
+.chemistry-mix {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #a77be8, #8052b5);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.chemistry-start:hover,
+.chemistry-mix:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(130, 80, 180, .25);
+}
+
+.chemistry-elements {
+    margin-top: 25px;
+    animation: chemistryAppear .6s ease;
+}
+
+.chemistry-instruction {
+    color: #806b91;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.chemistry-periodic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.chemistry-element {
+    min-width: 0;
+    padding: 12px 5px;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.chemistry-element:nth-child(1) {
+    background: #f4b15d;
+    color: #382719;
+}
+
+.chemistry-element:nth-child(2) {
+    background: #a7ce55;
+    color: #263316;
+}
+
+.chemistry-element:nth-child(3) {
+    background: #62c8b8;
+    color: #173b36;
+}
+
+.chemistry-element span,
+.chemistry-element strong,
+.chemistry-element small {
+    display: block;
+}
+
+.chemistry-element span {
+    font-size: 12px;
+    text-align: left;
+}
+
+.chemistry-element strong {
+    font-size: 35px;
+    margin: 5px 0;
+}
+
+.chemistry-element small {
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.chemistry-element:hover {
+    transform: translateY(-5px) scale(1.04);
+}
+
+.chemistry-element.discovered {
+    border-color: #67418a;
+    box-shadow: 0 0 15px rgba(167, 123, 232, .5);
+}
+
+.chemistry-info {
+    margin-top: 22px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #ead8ff;
+    border-radius: 18px;
+    text-align: left;
+    animation: chemistryAppear .4s ease;
+}
+
+.chemistry-info h4 {
+    color: #7546a5;
+    font-size: 20px;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+.chemistry-info p {
+    color: #806b91;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.chemistry-mix {
+    margin-top: 22px;
+    animation: chemistryAppear .5s ease;
+}
+
+.chemistry-result {
+    margin-top: 25px;
+    padding: 25px 15px;
+    background: linear-gradient(135deg, #38234f, #8052b5);
+    border-radius: 22px;
+    animation: chemistryAppear .8s ease;
+}
+
+.chemistry-result h3,
+.chemistry-result p {
+    color: white;
+}
+
+.chemistry-result .chemistry-formula {
+    color: #e9ddfb;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 25px 0 5px;
+}
+
+.chemistry-result h2 {
+    color: #f4c9ff;
+    font-size: 42px;
+    margin: 10px 0 20px;
+    animation: chemistryGlow 2s infinite alternate;
+}
+
+.chemistry-result p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@keyframes chemistryFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes chemistryAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes chemistryGlow {
+    from { text-shadow: 0 0 5px #d8b9ff; }
+    to { text-shadow: 0 0 20px #f4c9ff, 0 0 30px #d8b9ff; }
+}
+
+@media (max-width: 400px) {
+    .chemistry-card {
+        padding: 22px 12px;
+    }
+
+    .chemistry-periodic-grid {
+        gap: 7px;
+    }
+
+    .chemistry-element strong {
+        font-size: 29px;
+    }
+}
+
+/* ======================================
+   DIA 18: RASCA Y DESCUBRE MI AMOR
+====================================== */
+
+.scratch-container {
+    width: 100%;
+    padding: 15px;
+}
+
+.scratch-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 25px 18px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #fffaff, #f4eaff);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(75, 35, 105, 0.12);
+}
+
+.scratch-label {
+    color: #a77be8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.scratch-card h3 {
+    color: #38234f;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.scratch-description {
+    color: #786987;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 430px;
+    margin: 0 auto 20px;
+}
+
+.scratch-counter {
+    color: #8053b5;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.scratch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.scratch-item {
+    position: relative;
+    min-width: 0;
+    min-height: 175px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #eadcfb;
+    box-shadow: 0 5px 15px rgba(75, 35, 105, 0.09);
+}
+
+.scratch-message {
+    min-height: 175px;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.scratch-message span {
+    font-size: 30px;
+}
+
+.scratch-message p {
+    color: #624878;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.scratch-message strong {
+    color: #a16bd4;
+    font-size: 12px;
+}
+
+.scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: crosshair;
+    border-radius: 18px;
+}
+
+.scratch-item.revealed .scratch-canvas {
+    display: none;
+}
+
+.scratch-final {
+    margin-top: 25px;
+    padding: 25px 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f0e1ff, #fff0fa);
+    animation: scratchAppear 0.8s ease;
+}
+
+.scratch-final h3 {
+    color: #8053b5;
+    font-size: 21px;
+}
+
+.scratch-final p {
+    color: #6f587d;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.scratch-final span {
+    display: block;
+    color: #a16bd4;
+    font-weight: 800;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+@keyframes scratchAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 420px) {
+
+    .scratch-container {
+        padding: 8px 2px;
+    }
+
+    .scratch-card {
+        padding: 22px 12px;
+    }
+
+    .scratch-card h3 {
+        font-size: 21px;
+    }
+
+    .scratch-grid {
+        gap: 10px;
+    }
+
+    .scratch-item,
+    .scratch-message {
+        min-height: 165px;
+    }
+
+    .scratch-message {
+        padding: 12px 8px;
+    }
+
+    .scratch-message p {
+        font-size: 12px;
+    }
+
+}
+
+/* ======================================
+   DIA 19: LA MISION DE NUESTRO AMOR
+====================================== */
+
+.mission-container {
+    width: 100%;
+    padding: 15px;
+}
+
+.mission-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 25px 18px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #fffaff, #f0e5ff);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(75, 35, 105, 0.12);
+}
+
+.mission-label {
+    color: #a77be8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.mission-card h3 {
+    color: #38234f;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.mission-description {
+    color: #786987;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.mission-intro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin: 20px 0;
+    background: #f5edff;
+    border: 1px solid #e4d1fa;
+    border-radius: 17px;
+}
+
+.mission-intro span {
+    font-size: 30px;
+}
+
+.mission-intro p {
+    color: #71548b;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.mission-progress {
+    margin: 20px 0;
+    color: #8053b5;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.mission-progress-bar {
+    height: 9px;
+    background: #e7d8f7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+#missionProgressFill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #a77be8, #d8b9ff);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.mission-challenges {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.mission-question {
+    padding: 20px 15px;
+    background: #ffffff;
+    border: 1px solid #eadcfb;
+    border-radius: 18px;
+    text-align: left;
+    box-shadow: 0 5px 15px rgba(75, 35, 105, 0.06);
+}
+
+.mission-question h4 {
+    color: #8053b5;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.mission-question p {
+    color: #705d7e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mission-option {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #e5d5f7;
+    border-radius: 12px;
+    background: #faf6ff;
+    color: #624878;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.mission-option:hover {
+    background: #eee0ff;
+    border-color: #b88be8;
+    transform: translateY(-2px);
+}
+
+.mission-option.correct {
+    background: #e4f7e9;
+    border-color: #8bc99a;
+    color: #286b3a;
+}
+
+.mission-option.incorrect {
+    background: #fff0f0;
+    border-color: #e6aaaa;
+    color: #a34343;
+}
+
+.mission-feedback {
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #8053b5;
+}
+
+.mission-treasure {
+    margin-top: 25px;
+    padding: 22px 15px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #f4e8ff, #fff0fa);
+    animation: missionReveal 0.8s ease;
+}
+
+.treasure-chest {
+    font-size: 75px;
+    animation: treasureBounce 1.5s infinite;
+}
+
+.mission-love-letter {
+    margin-top: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 17px;
+    border: 1px solid #eadcfb;
+}
+
+.mission-love-letter span {
+    font-size: 35px;
+}
+
+.mission-love-letter p {
+    color: #705d7e;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.mission-love-letter strong {
+    color: #a16bd4;
+    font-size: 12px;
+}
+
+@keyframes missionReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes treasureBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@media (max-width: 420px) {
+
+    .mission-container {
+        padding: 8px 2px;
+    }
+
+    .mission-card {
+        padding: 22px 12px;
+    }
+
+    .mission-card h3 {
+        font-size: 21px;
+    }
+
+}
+
+/* ======================================
+   DIA 20: NUESTRA HISTORIA
+====================================== */
+
+.story-container {
+    width: 100%;
+    padding: 15px;
+}
+
+.story-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 25px 18px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #fffaff, #f0e5ff);
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(75, 35, 105, 0.12);
+}
+
+.story-label {
+    color: #a77be8;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.story-card h3 {
+    color: #38234f;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.story-description {
+    color: #786987;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.story-book {
+    padding: 24px 17px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #fff, #f9f2ff);
+    border: 1px solid #e5d4f7;
+    box-shadow: 0 6px 20px rgba(75, 35, 105, 0.08);
+}
+
+.story-book-icon {
+    font-size: 55px;
+    margin-bottom: 12px;
+    animation: storyFloat 3s ease-in-out infinite;
+}
+
+.story-book h4 {
+    color: #8053b5;
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.story-book > p {
+    color: #705d7e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.story-options {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 22px;
+}
+
+.story-option {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dfc9f7;
+    border-radius: 14px;
+    background: #f8f1ff;
+    color: #624878;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.story-option:hover {
+    background: #eadbff;
+    transform: translateY(-3px);
+    border-color: #b88be8;
+}
+
+.story-feedback {
+    margin-top: 15px;
+    color: #a16bd4;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.story-ending {
+    margin-top: 22px;
+    padding: 25px 17px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #f4e7ff, #fff0fa);
+    animation: storyReveal 0.8s ease;
+}
+
+.story-ending-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+.story-ending h3 {
+    color: #8053b5;
+    font-size: 21px;
+}
+
+.story-ending > p {
+    color: #705d7e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.story-dedication {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 15px;
+    background: #ffffff;
+    border: 1px solid #eadcfb;
+}
+
+.story-dedication p {
+    color: #705d7e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.story-dedication strong {
+    display: block;
+    margin-top: 15px;
+    color: #a16bd4;
+    font-size: 12px;
+}
+
+@keyframes storyFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes storyReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 420px) {
+
+    .story-container {
+        padding: 8px 2px;
+    }
+
+    .story-card {
+        padding: 22px 12px;
+    }
+
+    .story-card h3 {
+        font-size: 21px;
+    }
+
+    .story-book {
+        padding: 20px 12px;
+    }
+
+}
+
+/* ======================================
+   DIA 21: RULETA DE NUESTROS PLANES
+====================================== */
+
+.roulette-container {
+    width: 100%;
+    padding: 15px;
+    animation: rouletteAppear 0.8s ease;
+}
+
+.roulette-card {
+    max-width: 520px;
+    margin: auto;
+    padding: 25px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #f1e5ff);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(56, 35, 79, 0.12);
+}
+
+.roulette-label {
+    color: #9865c9;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.roulette-card h3 {
+    color: #38234F;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.roulette-description {
+    color: #725b83;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.roulette-wheel-wrapper {
+    position: relative;
+    width: min(280px, 75vw);
+    aspect-ratio: 1;
+    margin: 25px auto;
+}
+
+.roulette-wheel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 8px solid #fff;
+    box-shadow: 0 8px 25px rgba(56, 35, 79, 0.2);
+    background: conic-gradient(
+        #d8b9ff 0deg 60deg,
+        #f8d9ef 60deg 120deg,
+        #c5a3f5 120deg 180deg,
+        #f4c8df 180deg 240deg,
+        #b68ae8 240deg 300deg,
+        #ead5ff 300deg 360deg
+    );
+    transition: transform 5s cubic-bezier(0.15, 0.75, 0.12, 1);
+}
+
+.roulette-center {
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    background: white;
+    border: 4px solid #a77be8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    box-shadow: 0 3px 10px rgba(56, 35, 79, 0.2);
+}
+
+.roulette-pointer {
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #7243a8;
+    font-size: 32px;
+    z-index: 5;
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,0.15));
+}
+
+.roulette-button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #a77be8, #7243a8);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(114, 67, 168, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.roulette-button:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+.roulette-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.roulette-result {
+    margin-top: 25px;
+    padding: 20px;
+    background: white;
+    border-radius: 20px;
+    animation: rouletteAppear 0.7s ease;
+}
+
+.roulette-result-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.roulette-result h4 {
+    color: #7243a8;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.roulette-result p {
+    color: #725b83;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.roulette-footer {
+    color: #9865c9;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+@keyframes rouletteAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .roulette-card {
+        padding: 20px 12px;
+    }
+
+    .roulette-card h3 {
+        font-size: 21px;
+    }
+
+    .roulette-wheel-wrapper {
+        width: min(250px, 72vw);
+    }
+}
+
+/* ======================================
+   DIA 22: CARTAS PARA CADA MOMENTO
+====================================== */
+
+.letters-container {
+    width: 100%;
+    padding: 15px;
+    animation: lettersAppear 0.8s ease;
+}
+
+.letters-card {
+    max-width: 540px;
+    margin: auto;
+    padding: 25px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #f0e4ff);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(56, 35, 79, 0.12);
+}
+
+.letters-label {
+    color: #9865c9;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.letters-card h3 {
+    color: #38234F;
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.letters-description {
+    color: #725b83;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.letters-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.letter-envelope {
+    border: 1px solid #e1ccf5;
+    border-radius: 18px;
+    padding: 20px 10px;
+    background: linear-gradient(145deg, #ffffff, #f5eaff);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: #7243a8;
+}
+
+.letter-envelope:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(114, 67, 168, 0.15);
+}
+
+.letter-envelope-icon {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.letter-envelope h4 {
+    font-size: 13px;
+    margin: 5px 0;
+    color: #7243a8;
+}
+
+.letter-envelope p {
+    font-size: 11px;
+    color: #987bb0;
+    margin: 0;
+}
+
+.letter-envelope.opened {
+    background: #eadcff;
+    border-color: #b68ae8;
+}
+
+.letter-message {
+    margin: 25px 0;
+    padding: 25px 20px;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #eadcff;
+    animation: lettersAppear 0.6s ease;
+}
+
+.letter-message-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.letter-message h4 {
+    color: #7243a8;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.letter-message p {
+    color: #725b83;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.letter-close-button {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #a77be8, #7243a8);
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.letters-counter {
+    color: #9865c9;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.letters-final {
+    padding: 25px 15px;
+    margin-top: 20px;
+    background: white;
+    border-radius: 20px;
+    animation: lettersAppear 0.8s ease;
+}
+
+.letters-final-icon {
+    font-size: 45px;
+}
+
+.letters-final h3 {
+    color: #7243a8;
+    font-size: 20px;
+}
+
+.letters-final p {
+    color: #725b83;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.letters-final strong {
+    color: #9865c9;
+    font-size: 14px;
+}
+
+@keyframes lettersAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .letters-card {
+        padding: 20px 12px;
+    }
+
+    .letters-card h3 {
+        font-size: 21px;
+    }
+
+    .letters-grid {
+        gap: 10px;
+    }
+
+    .letter-envelope {
+        padding: 16px 7px;
+    }
+}
+
+/* ======================================
+   DIA 23: NUESTRO MUSEO DE RECUERDOS
+====================================== */
+
+.museum-container {
+    width: 100%;
+    padding: 15px;
+    animation: museumAppear 0.8s ease;
+}
+
+.museum-card {
+    max-width: 550px;
+    margin: auto;
+    padding: 25px 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #f0e4ff);
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(56, 35, 79, 0.12);
+}
+
+.museum-label {
+    color: #9865c9;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.museum-card h3 {
+    color: #38234F;
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.museum-description {
+    color: #725b83;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.museum-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.museum-frame {
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #eadcff;
+    box-shadow: 0 5px 15px rgba(56, 35, 79, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.museum-frame:hover {
+    transform: translateY(-5px) rotate(-1deg);
+    box-shadow: 0 10px 20px rgba(114, 67, 168, 0.2);
+}
+
+.museum-frame-art {
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #eadcff, #f9e7f4);
+    border-radius: 8px;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.museum-frame h4 {
+    color: #7243a8;
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.museum-frame p {
+    color: #987bb0;
+    font-size: 10px;
+    margin: 0;
+}
+
+.museum-frame.visited {
+    border-color: #b68ae8;
+    background: #f8f1ff;
+}
+
+.museum-frame.visited .museum-frame-art {
+    background: linear-gradient(145deg, #d8b9ff, #eadcff);
+}
+
+.museum-memory {
+    margin: 25px 0;
+    padding: 25px 20px;
+    background: white;
+    border-radius: 20px;
+    border: 1px solid #eadcff;
+    animation: museumAppear 0.6s ease;
+}
+
+.museum-memory-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.museum-memory h4 {
+    color: #7243a8;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.museum-memory p {
+    color: #725b83;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-line;
+}
+
+.museum-button {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 20px;
+    margin-top: 15px;
+    background: linear-gradient(135deg, #a77be8, #7243a8);
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.museum-counter {
+    color: #9865c9;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.museum-final {
+    padding: 25px 15px;
+    margin-top: 20px;
+    background: white;
+    border-radius: 20px;
+    animation: museumAppear 0.8s ease;
+}
+
+.museum-final-icon {
+    font-size: 45px;
+}
+
+.museum-final h3 {
+    color: #7243a8;
+    font-size: 20px;
+}
+
+.museum-final p {
+    color: #725b83;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.museum-final strong {
+    color: #9865c9;
+    font-size: 14px;
+}
+
+@keyframes museumAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .museum-card {
+        padding: 20px 12px;
+    }
+
+    .museum-card h3 {
+        font-size: 21px;
+    }
+
+    .museum-gallery {
+        gap: 10px;
+    }
+
+    .museum-frame {
+        padding: 8px;
+    }
+
+    .museum-frame-art {
+        min-height: 85px;
+        font-size: 35px;
+    }
+}
+
+/* ======================================
+   DIA 24: MI REGALO MAS BONITO ERES TU
+====================================== */
+
+.final-day-container {
+    width: 100%;
+    padding: 20px 10px;
+    animation: finalAppear 0.8s ease;
+}
+
+.final-day-card {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #fffaff, #f3e9ff);
+    border: 1px solid #e4d1fa;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(91, 47, 130, 0.12);
+}
+
+.final-day-label {
+    color: #9870bd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.final-day-card > h3 {
+    color: #48265f;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.final-day-intro {
+    color: #806a91;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.final-gift-box {
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #eadcf8;
+    border-radius: 20px;
+}
+
+.final-gift-icon {
+    font-size: 75px;
+    margin-bottom: 15px;
+    animation: finalGiftFloat 2.5s ease-in-out infinite;
+}
+
+.final-gift-box h4,
+.final-memories h4,
+.final-letter h4 {
+    color: #633b80;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.final-gift-box p {
+    color: #897397;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.final-day-button {
+    display: inline-block;
+    width: 100%;
+    max-width: 340px;
+    padding: 15px 20px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #9565c5, #69418f);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(105, 65, 143, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.final-day-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(105, 65, 143, 0.3);
+}
+
+.final-memories {
+    margin-top: 25px;
+    animation: finalAppear 0.7s ease;
+}
+
+.final-memory {
+    padding: 22px 18px;
+    margin: 15px 0;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #eadcf8;
+    border-radius: 18px;
+}
+
+.final-memory span {
+    font-size: 32px;
+}
+
+.final-memory h5 {
+    color: #69418f;
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+.final-memory p {
+    color: #806a91;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.final-letter {
+    margin-top: 25px;
+    padding: 25px 20px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #eadcf8;
+    border-radius: 20px;
+    animation: finalAppear 0.7s ease;
+}
+
+.final-letter-icon,
+.final-question-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.final-letter-content {
+    color: #745c83;
+    line-height: 1.9;
+    text-align: left;
+    white-space: pre-line;
+}
+
+.final-question {
+    padding: 28px 18px;
+    margin-top: 25px;
+    background: linear-gradient(145deg, #f8efff, #eee0ff);
+    border-radius: 20px;
+    animation: finalAppear 0.8s ease;
+}
+
+.final-question h4 {
+    color: #633b80;
+    font-size: 22px;
+    line-height: 1.5;
+}
+
+.final-question p {
+    color: #806a91;
+    line-height: 1.8;
+}
+
+.final-ending {
+    padding: 35px 20px;
+    margin-top: 25px;
+    background: linear-gradient(145deg, #f3e6ff, #fff7ff);
+    border: 1px solid #e3cdf8;
+    border-radius: 22px;
+    animation: finalAppear 1s ease;
+}
+
+.final-ending-icon {
+    font-size: 65px;
+    animation: finalGiftFloat 2.5s ease-in-out infinite;
+}
+
+.final-ending h3 {
+    color: #633b80;
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 18px 0;
+}
+
+.final-ending p {
+    color: #806a91;
+    line-height: 1.8;
+}
+
+.final-ending strong {
+    display: block;
+    color: #8656b0;
+    font-size: 19px;
+    margin-top: 20px;
+}
+
+@keyframes finalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes finalGiftFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (max-width: 480px) {
+    .final-day-card {
+        padding: 25px 15px;
+    }
+
+    .final-day-card > h3 {
+        font-size: 23px;
+    }
+
+    .final-day-button {
+        font-size: 11px;
+    }
+
+    .final-letter-content {
+        font-size: 14px;
+    }
+}
